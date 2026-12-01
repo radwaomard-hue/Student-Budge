@@ -1,0 +1,231 @@
+import 'dart:io';
+
+double balance = 5000;
+double total = 0;
+List<String>information = [];
+
+void check_balance(){
+  print("\n================");
+  print("    BALANCE   ");
+  print("================");
+  print("Balance : $balance EGP");
+  print("----------------------------------------");
+  }
+
+void Transportation() {
+  stdout.write('Enter your number Transportation  : ');
+  double amount = double.parse(stdin.readLineSync() ?? '0');
+
+  if (amount > 0) {
+    if (amount <= balance) {
+      balance -= amount;
+      information.add("\nSuccessfully Transportation $amount EGP");
+      print('\n====================');
+      print("   Transportation   ");
+      print('====================');
+      print('Balance $balance EGP');
+      print('Successfully Transportation $amount EGP');
+      print("Date & Time: ${DateTime.now()}");
+      print('--------------------');
+    } else {
+      print('try again');
+    }
+  } else {
+    print('Amount <0 try again');
+  }
+}
+
+void food() {
+  List<String> Food = ["\nPizza-200 EGP ","\nPasta-150 EGP ", "\nBurger-100 EGP "];
+  print(Food);
+
+  stdout.write('Enter Your Number Quantity  : ');
+  double Quantity = double.parse(stdin.readLineSync() ?? '0');
+
+  if (Quantity > 0) {
+      
+      stdout.write('Enter name Food  : ');
+      String food = stdin.readLineSync() ?? "".toLowerCase().trim();
+
+
+      switch (food) {
+        case "pizza":
+          total = Quantity * 200;
+          break;
+
+        case "pasta":
+          total = Quantity * 150;
+          break;
+
+        case "burger":
+          total = Quantity * 100;
+          break;
+
+        default:
+          print('Try Again');
+          return;
+      }
+      if (total <= balance) {
+        balance -= total;
+
+        information.add("\nSuccessfully Food $food $total EGP ");
+
+        print("\n====================");
+        print("     FOOD    ");
+        print("====================");
+        print("Booking: $food");
+        print("Price: $total EGP");
+        print("Balance: $balance EGP");
+        print("Date & Time: ${DateTime.now()}");
+        print("--------------------");
+        
+      } else {
+        print("Not Enough Balance");
+      }
+
+    }else{
+      print("Quantity<0 TRY Again");
+    }
+  }
+
+void drink() {
+  List<String> Drink = ["\nTea-15 EGP " ,"\nCoffee-20 EGP " ,"\nJuice-10 EGP "];
+  print(Drink);
+  
+  stdout.write('Enter Your Number Quantity  : ');
+  double Quantity = double.parse(stdin.readLineSync() ?? '0');
+
+  if (Quantity > 0) {
+
+      stdout.write('Enter name Drink : ');
+      String drink = stdin.readLineSync() ??"".toLowerCase().trim();
+
+      switch (drink) {
+        case "tea":
+          total = Quantity * 15;
+          break;
+
+        case "coffee":
+          total = Quantity * 20;
+          break;
+
+        case "juice":
+          total = Quantity * 10;
+          break;
+
+        default:
+          print('Try Again');
+          return;
+      }
+      if (total <= balance) {
+        balance -= total;
+
+        information.add("\nSuccessfully Drink $drink $total EGP ");
+
+        print("\n====================");
+        print("     DRINK    ");
+        print("====================");
+        print("Booking: $drink");
+        print("Price: $total EGP");
+        print("Balance: $balance EGP");
+        print("Date & Time: ${DateTime.now()}");
+        print("--------------------");
+        
+      } else {
+        print("Not Enough Balance");
+      }
+    }else{
+      print("Quantity<0 TRY Again");
+    }
+  }
+
+void book() {
+
+  stdout.write("\nDoctor - 200 EGP \nCinema - 100 EGP \nClub - 150 EGP\n");
+
+  stdout.write("Enter Your Choice: ");
+  String choice = stdin.readLineSync() ?? "".toLowerCase().trim();
+
+  switch (choice) {
+    case "doctor":
+      total = 200;
+      break;
+
+    case "cinema":
+      total = 100;
+      break;
+
+    case "club":
+      total = 150;
+      break;
+
+    default:
+      print("Try Again");
+      return;
+  }
+
+  if (total <= balance) {
+    balance -= total;
+
+    information.add("\nSuccessfully Booking $choice $total EGP ");
+
+    print("\n====================");
+    print("     BOOKING    ");
+    print("====================");
+    print("Booking: $choice");
+    print("Price: $total EGP");
+    print("Balance: $balance EGP");
+    print("Date & Time: ${DateTime.now()}");
+    print("--------------------");
+
+  } else {
+    print("Not Enough Balance");
+  }
+}
+
+void show_information(){
+  print('\n====================');
+  print("     INFORMATIONS   ");
+  print('====================');
+  print('INformations $information');
+}
+
+void main() {
+  while (true) {
+    stdout.write(
+      "\n(1) Check_balance \n(2) Transportation \n(3) Food \n(4) Drink \n(5) book \n(6) information"
+      );
+
+    stdout.write('\nEnter Your Choice : ');
+    int choice = int.parse(stdin.readLineSync() ?? "");
+
+    switch (choice) {
+      case 1:
+        check_balance();
+        break;
+
+      case 2:
+        Transportation();
+        break;
+
+      case 3:
+        food();
+        break;
+
+      case 4:
+        drink();
+        break;
+
+      case 5 :
+        book();
+        break;
+
+      case 6:
+      show_information();
+        break;
+
+      default:
+        print('Try again');
+    }
+  }
+}

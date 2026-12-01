@@ -4,22 +4,24 @@ double balance = 5000;
 double total = 0;
 List<String>information = [];
 
-void check_balance(){
+void checkbalance(){
   print("\n================");
   print("    BALANCE   ");
   print("================");
   print("Balance : $balance EGP");
+  print("Date & Time: ${DateTime.now()}");
   print("----------------------------------------");
   }
 
-void Transportation() {
-  stdout.write('Enter your number Transportation  : ');
-  double amount = double.parse(stdin.readLineSync() ?? '0');
+void transportation() {
 
-  if (amount > 0) {
+  stdout.write('Enter your number Transportation  : ');
+  double? amount = double.tryParse(stdin.readLineSync() ?? '0');
+
+  if (amount !=null && amount >0 ) {
     if (amount <= balance) {
       balance -= amount;
-      information.add("\nSuccessfully Transportation $amount EGP");
+      information.add("Successfully Transportation $amount EGP");
       print('\n====================');
       print("   Transportation   ");
       print('====================');
@@ -36,29 +38,29 @@ void Transportation() {
 }
 
 void food() {
-  List<String> Food = ["\nPizza-200 EGP ","\nPasta-150 EGP ", "\nBurger-100 EGP "];
-  print(Food);
+  List<String> foodlist = ["\nPizza-200 EGP ","\nPasta-150 EGP ", "\nBurger-100 EGP "];
+  print(foodlist);
 
-  stdout.write('Enter Your Number Quantity  : ');
-  double Quantity = double.parse(stdin.readLineSync() ?? '0');
+  stdout.write('Enter Your Number quantity  : ');
+  int? quantity = int.tryParse(stdin.readLineSync() ?? '0');
 
-  if (Quantity > 0) {
+  if (quantity !=null && quantity >0 ) {
       
       stdout.write('Enter name Food  : ');
-      String food = stdin.readLineSync() ?? "".toLowerCase().trim();
+      String food = (stdin.readLineSync() ?? "").toLowerCase().trim();
 
 
       switch (food) {
         case "pizza":
-          total = Quantity * 200;
+          total = quantity * 200;
           break;
 
         case "pasta":
-          total = Quantity * 150;
+          total = quantity * 150;
           break;
 
         case "burger":
-          total = Quantity * 100;
+          total = quantity * 100;
           break;
 
         default:
@@ -68,7 +70,7 @@ void food() {
       if (total <= balance) {
         balance -= total;
 
-        information.add("\nSuccessfully Food $food $total EGP ");
+        information.add("Successfully Food $food $total EGP ");
 
         print("\n====================");
         print("     FOOD    ");
@@ -84,33 +86,33 @@ void food() {
       }
 
     }else{
-      print("Quantity<0 TRY Again");
+      print("quantity<0 TRY Again");
     }
   }
 
 void drink() {
-  List<String> Drink = ["\nTea-15 EGP " ,"\nCoffee-20 EGP " ,"\nJuice-10 EGP "];
-  print(Drink);
+  List<String> drinklist = ["\nTea-15 EGP " ,"\nCoffee-20 EGP " ,"\nJuice-10 EGP "];
+  print(drinklist);
   
-  stdout.write('Enter Your Number Quantity  : ');
-  double Quantity = double.parse(stdin.readLineSync() ?? '0');
+  stdout.write('Enter Your Number quantity  : ');
+  int? quantity = int.tryParse(stdin.readLineSync() ?? '0');
 
-  if (Quantity > 0) {
+  if (quantity !=null && quantity> 0) {
 
       stdout.write('Enter name Drink : ');
-      String drink = stdin.readLineSync() ??"".toLowerCase().trim();
+      String drink = (stdin.readLineSync() ?? "").toLowerCase().trim();
 
       switch (drink) {
         case "tea":
-          total = Quantity * 15;
+          total = quantity * 15;
           break;
 
         case "coffee":
-          total = Quantity * 20;
+          total = quantity * 20;
           break;
 
         case "juice":
-          total = Quantity * 10;
+          total = quantity * 10;
           break;
 
         default:
@@ -120,7 +122,7 @@ void drink() {
       if (total <= balance) {
         balance -= total;
 
-        information.add("\nSuccessfully Drink $drink $total EGP ");
+        information.add("Successfully Drink $drink $total EGP ");
 
         print("\n====================");
         print("     DRINK    ");
@@ -135,7 +137,7 @@ void drink() {
         print("Not Enough Balance");
       }
     }else{
-      print("Quantity<0 TRY Again");
+      print("quantity<0 TRY Again");
     }
   }
 
@@ -144,8 +146,8 @@ void book() {
   stdout.write("\nDoctor - 200 EGP \nCinema - 100 EGP \nClub - 150 EGP\n");
 
   stdout.write("Enter Your Choice: ");
-  String choice = stdin.readLineSync() ?? "".toLowerCase().trim();
-
+  String choice = (stdin.readLineSync() ?? "").toLowerCase().trim();
+  
   switch (choice) {
     case "doctor":
       total = 200;
@@ -167,7 +169,7 @@ void book() {
   if (total <= balance) {
     balance -= total;
 
-    information.add("\nSuccessfully Booking $choice $total EGP ");
+    information.add("Successfully Booking $choice $total EGP ");
 
     print("\n====================");
     print("     BOOKING    ");
@@ -183,7 +185,7 @@ void book() {
   }
 }
 
-void show_information(){
+void showinformation(){
   print('\n====================');
   print("     INFORMATIONS   ");
   print('====================');
@@ -193,19 +195,19 @@ void show_information(){
 void main() {
   while (true) {
     stdout.write(
-      "\n(1) Check_balance \n(2) Transportation \n(3) Food \n(4) Drink \n(5) book \n(6) information"
+      "\n(1) Check_balance \n(2) Transportation \n(3) Food \n(4) Drink \n(5) book \n(6) information \n(0) Exit"
       );
 
     stdout.write('\nEnter Your Choice : ');
-    int choice = int.parse(stdin.readLineSync() ?? "");
+    int? choice = int.tryParse(stdin.readLineSync() ?? "");
 
     switch (choice) {
       case 1:
-        check_balance();
+        checkbalance();
         break;
 
       case 2:
-        Transportation();
+        transportation();
         break;
 
       case 3:
@@ -221,8 +223,12 @@ void main() {
         break;
 
       case 6:
-      show_information();
+        showinformation();
         break;
+
+      case 0:
+        print("Goodbye!");
+        return;
 
       default:
         print('Try again');
